@@ -1,0 +1,11 @@
+using System.ComponentModel.DataAnnotations;
+
+namespace CourseCatalog.DbFirst.Api.Models;
+public sealed class LoginRequest
+{
+    [Required, EmailAddress, StringLength(254)]
+    public string Email { get; init; } = "";
+
+    [Required, StringLength(128)]
+    public string Password { get; init; } = "";
+}

@@ -1,0 +1,333 @@
+:root {
+    font-family: "Segoe UI", system-ui, sans-serif;
+    color: #16234c;
+    background: #eef3ff;
+    --surface: #ffffff;
+    --text: #16234c;
+    --muted: #4e5d7c;
+    --line: #cbd6f0;
+    --blue: #233eba;
+    --blue-deep: #172b94;
+    --blue-light: #edf1ff;
+    --yellow: #ffce54;
+    --danger: #a11d3d;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(ellipse at 85% 10%, #d6e0ff, transparent 38rem), #eef3ff;
+    line-height: 1.5;
+}
+
+main {
+    width: min(70rem, 100%);
+    min-height: 100svh;
+    margin-inline: auto;
+    padding: clamp(0.85rem, 3vw, 2rem);
+}
+
+h1,
+h2,
+h3,
+p {
+    margin: 0;
+}
+
+h1 {
+    font-size: clamp(1.65rem, 5vw, 2.8rem);
+    line-height: 1.05;
+    letter-spacing: -0.045em;
+}
+
+h2 {
+    font-size: clamp(1.25rem, 3vw, 1.65rem);
+    line-height: 1.2;
+}
+
+/* Sign-in and registration */
+main:has(> form) {
+    display: grid;
+    align-content: safe center;
+    gap: 0.85rem;
+    max-width: 62rem;
+}
+
+main > h1 {
+    padding: 1rem 1.25rem;
+    border-radius: 0.8rem;
+    color: white;
+    background: var(--blue);
+}
+
+    main > h1::after {
+        display: block;
+        width: 2.4rem;
+        height: 0.24rem;
+        margin-top: 0.55rem;
+        border-radius: 2rem;
+        background: var(--yellow);
+        content: "";
+    }
+
+form {
+    padding: clamp(0.9rem, 2.5vw, 1.5rem);
+    border: 1px solid var(--line);
+    border-radius: 0.8rem;
+    background: var(--surface);
+    box-shadow: 0 0.65rem 1.8rem #182c7917;
+    animation: slide-in 260ms ease-out both;
+}
+
+    form > h2,
+    form > h3 {
+        margin-bottom: 0.8rem;
+    }
+
+label {
+    display: grid;
+    gap: 0.25rem;
+    min-width: 0;
+    margin-bottom: 0.65rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: 650;
+}
+
+input,
+select,
+textarea,
+button {
+    font: inherit;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 0.5rem 0.65rem;
+    border: 1px solid var(--line);
+    border-radius: 0.45rem;
+    color: var(--text);
+    background: #f8faff;
+}
+
+textarea {
+    min-height: 4rem;
+    resize: vertical;
+}
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+        border-color: var(--blue);
+        outline: 2px solid #233eba35;
+        outline-offset: 1px;
+    }
+
+button {
+    min-height: 2.5rem;
+    margin: 0.12rem 0.3rem 0.12rem 0;
+    padding: 0.4rem 0.8rem;
+    border: 1px solid var(--line);
+    border-radius: 0.45rem;
+    color: var(--blue-deep);
+    background: var(--blue-light);
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+    button[type="submit"],
+    section[aria-labelledby="courses-heading"] > button {
+        border-color: var(--yellow);
+        color: #302000;
+        background: var(--yellow);
+    }
+
+    button:focus-visible {
+        outline: 2px solid var(--blue);
+        outline-offset: 3px;
+    }
+
+    button:disabled {
+        opacity: 0.65;
+        cursor: wait;
+    }
+
+@media (hover: hover) {
+    button:enabled:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 0.3rem 0.7rem #182c7928;
+    }
+}
+
+@media (min-width: 38rem) {
+    main > form:has(input[name="dateOfBirth"]) {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.6rem 0.8rem;
+    }
+
+        main > form:has(input[name="dateOfBirth"]) > :is( h2, [role="alert"], label:last-of-type ) {
+            grid-column: 1 / -1;
+        }
+
+        main > form:has(input[name="dateOfBirth"]) > :is(h2, label) {
+            margin-bottom: 0;
+        }
+
+        main > form:has(input[name="dateOfBirth"]) > button {
+            justify-self: start;
+        }
+}
+
+@media (min-width: 50rem) {
+    main:has(> form) {
+        grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+        gap: 1rem;
+    }
+
+        main:has(> form) > h1 {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            grid-column: 1;
+            grid-row: 1 / span 2;
+            min-height: 16rem;
+            padding: clamp(1.25rem, 3vw, 2rem);
+            background: linear-gradient(145deg, var(--blue), var(--blue-deep));
+        }
+
+        main:has(> form) > form {
+            grid-column: 2;
+            align-self: center;
+        }
+
+        main:has(> form) > [role="alert"] {
+            grid-column: 2;
+        }
+}
+
+/* Signed-in dashboard */
+main > section {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    margin-top: 0.8rem;
+    padding: 0.8rem;
+    border: 1px solid var(--line);
+    border-radius: 0.8rem;
+    background: var(--surface);
+}
+
+    main > section > p {
+        color: var(--muted);
+    }
+
+section[aria-labelledby="courses-heading"] {
+    width: 100%;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--line);
+}
+
+#courses-heading {
+    display: inline-block;
+    margin: 0 0.7rem 0.45rem 0;
+    vertical-align: middle;
+}
+
+section[aria-labelledby="courses-heading"] > p {
+    margin-top: 0.5rem;
+    color: var(--muted);
+}
+
+section[aria-labelledby="courses-heading"] > form {
+    width: min(100%, 34rem);
+    margin: 0.75rem 0;
+    background: #f8faff;
+}
+
+section[aria-labelledby="courses-heading"] > ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 0.75rem;
+    margin: 0.65rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+section[aria-labelledby="courses-heading"] li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 0.35rem;
+    min-width: 0;
+    padding: 0.85rem;
+    border: 1px solid var(--line);
+    border-inline-start: 0.32rem solid var(--blue);
+    border-radius: 0.55rem;
+    background: #f8faff;
+    overflow-wrap: anywhere;
+    animation: slide-in 220ms ease-out both;
+}
+
+    section[aria-labelledby="courses-heading"] li:nth-child(2) {
+        animation-delay: 45ms;
+    }
+
+    section[aria-labelledby="courses-heading"] li:nth-child(n + 3) {
+        animation-delay: 90ms;
+    }
+
+    section[aria-labelledby="courses-heading"] li > :is(strong, p) {
+        width: 100%;
+    }
+
+    section[aria-labelledby="courses-heading"] li > p {
+        margin-bottom: 0.25rem;
+        color: var(--muted);
+    }
+
+    section[aria-labelledby="courses-heading"] li > button:last-of-type {
+        border-color: #edbec9;
+        color: var(--danger);
+        background: #fff0f3;
+    }
+
+[role="alert"] {
+    margin-block: 0.5rem;
+    padding: 0.55rem 0.75rem;
+    border: 1px solid #edbec9;
+    border-radius: 0.45rem;
+    color: var(--danger);
+    background: #fff0f3;
+}
+
+@keyframes slide-in {
+    from {
+        opacity: 0;
+        transform: translateX(-0.4rem);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

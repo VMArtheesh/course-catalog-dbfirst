@@ -1,0 +1,56 @@
+@baseUrl = http://localhost:5165
+@token = PASTE_DAY_3_TOKEN_HERE
+@courseId = 1
+
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Demo Teacher",
+  "dateOfBirth": "2000-05-15",
+  "designation": "Teacher",
+  "email": "teacher@example.test",
+  "password": "DemoTeacher123!"
+}
+
+###
+
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "teacher@example.test",
+  "password": "DemoTeacher123!"
+}
+
+###
+
+GET {{baseUrl}}/api/courses
+Authorization: Bearer {{token}}
+
+###
+
+POST {{baseUrl}}/api/courses
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Database First Basics",
+  "description": "Created through the Day 3 API."
+}
+
+###
+
+PUT {{baseUrl}}/api/courses/{{courseId}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Database First Basics - Updated",
+  "description": "Updated through the Day 3 API."
+}
+
+###
+
+DELETE {{baseUrl}}/api/courses/{{courseId}}
+Authorization: Bearer {{token}}
